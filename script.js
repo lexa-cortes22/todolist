@@ -2,6 +2,9 @@ const inputBox = document.getElementById("input-box");
 const listContainer = document.getElementById("list-container");
 const completedCounter = document.getElementById("completed-counter");
 const uncompletedCounter = document.getElementById("uncompleted-counter");
+const searchBox = document.getElementById("search-box");
+const prioritySelect = document.getElementById("priority-select");
+
 
 function updateCounters() {
   const completedTasks = document.querySelectorAll(".completed").length;
@@ -21,6 +24,10 @@ function addTask() {
   }
 
   const li = document.createElement("li");
+
+const priority = prioritySelect.value;
+li.classList.add("prioridad-" + priority);
+
   li.innerHTML = `
     <label>
       <input type="checkbox">
@@ -68,4 +75,15 @@ inputBox.addEventListener("keyup", function (event) {
   if (event.key === "Enter") {
     addTask();
   }
+  searchBox.addEventListener("keyup", searchTask);
+
+  function searchTask() {
+  const filter = searchBox.value.toLowerCase();
+  const tasks = document.querySelectorAll("#list-container li");
+
+  tasks.forEach(li => {
+    const text = li.querySelector("span").textContent.toLowerCase();
+    li.style.display = text.includes(filter) ? "" : "none";
+  });
+}
 });
